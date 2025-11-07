@@ -4,6 +4,8 @@
 #include <QTextCharFormat>
 #include <QRegularExpression>
 #include <QVector>
+#include <QStringList>
+#include <QSet>
 
 class CppHighlighter : public QSyntaxHighlighter {
     Q_OBJECT
@@ -20,9 +22,25 @@ private:
     };
     QVector<Rule> rules;
 
+    QRegularExpression multiLineCommentStart;
+    QRegularExpression multiLineCommentEnd;
+
+    // Формати
+    QTextCharFormat keywordFormat;
+    QTextCharFormat numberFormat;
     QTextCharFormat stringFormat;
+    QTextCharFormat charFormat;
+    QTextCharFormat operatorFormat;
+    QTextCharFormat separatorFormat;
     QTextCharFormat identifierFormat;
     QTextCharFormat errorFormat;
+    QTextCharFormat commentFormat;
+    QTextCharFormat preprocFormat;
+
+    // Списки
+    QStringList keywords;
+    QStringList operators;
+    QSet<QChar> separators;
 
     QTextCharFormat createFormat(const QColor& foreground, const QColor& background = QColor());
 };

@@ -38,7 +38,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
         };
 
     addLegend("Числа", Qt::magenta);
-    addLegend("Рядки/Символи", Qt::green);
+    addLegend("Рядки", Qt::green);
     addLegend("Директиви препроцесора", Qt::cyan);
     addLegend("Коментарі", Qt::gray);
     addLegend("Зарезервовані слова", Qt::blue);
